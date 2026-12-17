@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya Okafor · After Hours</title>
+<meta name="description" content="After Hours: a GitSkins portfolio. A dark studio, your cursor is the light, and Maya watches it.">
+<style>
+  @font-face { font-family: 'Anton'; src: url('assets/Anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('assets/Inter-var.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+  :root {
+    --wall: #1b1d2a;
+    --wall-2: #232637;
+    --desk: #6b4a35;
+    --desk-edge: #4c3324;
+    --paper: #f6f1e7;
+    --ink: #1a1a1a;
+    --accent: #3178c6;   /* top language */
+    --note: #ffd85e;
+    --lx: 50vw; --ly: 40vh;   /* the light */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--wall); color: var(--paper); font: 400 15px/1.5 Inter, system-ui, sans-serif; overflow: hidden; cursor: none; }
+  body.plain { overflow: auto; cursor: auto; background: var(--paper); color: var(--ink); }
+
+  /* ---------- the room ---------- */
+  .room { position: fixed; inset: 0; overflow: hidden; }
+  .wall { position: absolute; inset: 0 0 34% 0; background:
+      radial-gradient(120% 90% at 50% 100%, var(--wall-2), var(--wall) 70%); }
+  .wall::after { content: ''; position: absolute; inset: 0; opacity: .25;
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 120px); }
+  .window { position: absolute; left: 7%; top: 9%; width: 18%; aspect-ratio: 3 / 4; border: 10px solid #2c2f42; border-radius: 6px;
+    background: linear-gradient(#0d1530, #1f2b55 70%, #f0a15a 140%); box-shadow: inset 0 0 0 2px #3a3e56; }
+  .window::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; background: #2c2f42; transform: translateX(-50%); }
+  .window::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; background: #2c2f42; }
+  .moon { position: absolute; right: 18%; top: 14%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: #f5efd6; box-shadow: 0 0 30px rgba(245,239,214,.5); }
+  .shelf { position: absolute; right: 8%; top: 16%; width: 22%; height: 10px; background: #3a2a20; border-radius: 3px; }
+  .books { position: absolute; right: 9%; top: calc(16% - 70px); display: flex; gap: 4px; align-items: flex-end; height: 70px; }
+  .books i { display: block; width: 14px; border-radius: 2px 2px 0 0; }
+  .books a { display: block; width: 16px; border-radius: 2px 2px 0 0; transition: transform .15s; }
+  .books a:hover, .books a:focus-visible { transform: translateY(-6px); }
+  .books a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .sign { position: absolute; left: 50%; top: 7%; transform: translateX(-50%); font-family: Anton, Impact, sans-serif; font-size: clamp(34px, 5vw, 76px);
+    letter-spacing: .06em; text-transform: uppercase; color: #ff5ea8; text-shadow: 0 0 8px #ff5ea8, 0 0 28px rgba(255,94,168,.6); white-space: nowrap; }
+
+  .desk { position: absolute; left: -2%; right: -2%; bottom: 0; height: 36%; background: linear-gradient(var(--desk), #5a3d2b); border-top: 14px solid var(--desk-edge); }
+  .desk::before { content: ''; position: absolute; inset: 0; opacity: .18;
+    background-image: repeating-linear-gradient(178deg, rgba(0,0,0,.4) 0 1px, transparent 1px 22px); }
+
+  .character { position: absolute; left: 50%; bottom: 26%; height: 62%; aspect-ratio: 600 / 804; transform: translateX(-50%); z-index: 2; cursor: none; }
+  .gs-character__pose { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; transition: opacity .17s linear; user-select: none; }
+
+  /* ---------- objects on the desk ---------- */
+  .obj { position: absolute; z-index: 4; touch-action: none; user-select: none; cursor: none; }
+  .polaroid { width: 168px; padding: 10px 10px 34px; background: #fff; color: var(--ink); border-radius: 3px; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+  .polaroid .shot { height: 112px; border-radius: 2px; display: grid; place-items: center; font-family: Anton, Impact, sans-serif; font-size: 26px; color: #fff; text-transform: uppercase; text-align: center; padding: 8px; line-height: .95; }
+  .polaroid b { display: block; margin-top: 8px; font-size: 14px; }
+  .polaroid small { display: block; font-size: 11.5px; color: #555; line-height: 1.35; }
+  .polaroid .star { position: absolute; right: 10px; bottom: 9px; font-size: 12px; font-weight: 800; }
+  .note { width: 128px; min-height: 120px; padding: 12px; background: var(--note); color: #3a2c00; font-weight: 700; font-size: 14px; line-height: 1.35; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+  .note ul { margin: 6px 0 0; padding-left: 16px; font-weight: 600; font-size: 13px; }
+  .calendar { width: 220px; padding: 10px 12px 12px; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+  .calendar b { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .calendar .grid { display: grid; grid-template-columns: repeat(18, 1fr); gap: 2px; margin-top: 8px; }
+  .calendar .grid i { aspect-ratio: 1; border-radius: 2px; background: #e4ddd0; }
+  .calendar .grid i.l1 { background: #9be9a8; } .calendar .grid i.l2 { background: #40c463; } .calendar .grid i.l3 { background: #216e39; }
+  .calendar p { margin: 8px 0 0; font-size: 12px; font-weight: 700; }
+  .phone { width: 96px; height: 172px; border-radius: 18px; background: #111; border: 4px solid #2b2b2b; display: grid; place-items: center; text-align: center; color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 10px 20px rgba(0,0,0,.5); text-decoration: none; }
+  .phone span { display: block; font-size: 24px; margin-bottom: 4px; }
+  .mug { width: 74px; height: 80px; background: var(--accent); border-radius: 6px 6px 16px 16px; display: grid; place-items: center; color: #fff; font-family: Anton, Impact, sans-serif; font-size: 13px; box-shadow: 0 8px 16px rgba(0,0,0,.45); }
+  .mug::after { content: ''; position: absolute; right: -16px; top: 18px; width: 18px; height: 30px; border: 6px solid var(--accent); border-left: 0; border-radius: 0 14px 14px 0; }
+  .obj.dragging { z-index: 20; filter: drop-shadow(0 18px 24px rgba(0,0,0,.5)); }
+
+  /* ---------- the light: everything is dark except where the cursor shines ---------- */
+  .dark { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    background: radial-gradient(circle 260px at var(--lx) var(--ly), rgba(255,236,190,.10), rgba(10,11,18,.0) 45%, rgba(8,9,15,.74) 100%); }
+  body.lights-on .dark { background: radial-gradient(circle 900px at var(--lx) var(--ly), rgba(255,236,190,.06), rgba(8,9,15,.18)); }
+  .beam { position: fixed; z-index: 30; left: var(--lx); top: var(--ly); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    background: #fff4d6; box-shadow: 0 0 18px 6px rgba(255,240,200,.8); pointer-events: none; }
+
+  .hud { position: fixed; z-index: 31; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+  .who { font-weight: 800; letter-spacing: -.01em; }
+  .who small { display: block; font-weight: 500; opacity: .7; font-size: 12px; }
+  .hud-actions { display: flex; gap: 8px; }
+  .chip { cursor: pointer; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.35); color: #fff; padding: 8px 12px; border-radius: 999px; font: 600 12.5px Inter, sans-serif; text-decoration: none; }
+  .hint .touch { display: none; }
+  .hint { position: fixed; z-index: 31; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 12.5px; font-weight: 600; opacity: .75; pointer-events: none; text-align: center; }
+  .bubble { position: absolute; z-index: 8; left: calc(50% + 120px); bottom: 72%; background: #fff; color: var(--ink); padding: 9px 13px; border-radius: 14px 14px 14px 4px; font-weight: 700; font-size: 13.5px; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; max-width: 220px; }
+  .bubble.on { opacity: 1; transform: none; }
+
+  /* ---------- plain view (for recruiters, reduced motion, no-JS) ---------- */
+  .plain-view { display: none; max-width: 760px; margin: 0 auto; padding: 72px 20px 60px; }
+  body.plain .room, body.plain .dark, body.plain .beam, body.plain .hint { display: none; }
+  body.plain .plain-view { display: block; }
+  body.plain .hud { position: sticky; background: var(--paper); color: var(--ink); }
+  body.plain .chip { color: var(--ink); background: #fff; border-color: rgba(0,0,0,.2); }
+  .plain-view h1 { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 64px; line-height: .95; margin: 0 0 8px; text-transform: uppercase; }
+  .plain-view h2 { margin: 36px 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
+  .plain-view li { margin-bottom: 8px; }
+
+  .polaroid small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .polaroid .shot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 8px; }
+  .tray { display: contents; }
+  @media (max-width: 760px) {
+    .tray { display: flex; position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; height: 30%; align-items: center; gap: 14px; padding: 8px 16px 40px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .tray .obj { position: relative; left: auto !important; right: auto !important; bottom: auto !important; flex: none; scroll-snap-align: center; }
+    .hint { bottom: calc(30% + 4px); width: calc(100% - 32px); font-size: 11.5px; opacity: .8; }
+    .hint .mouse { display: none; } .hint .touch { display: inline; }
+    .character { bottom: 28%; }
+    body { cursor: auto; }
+    .beam { display: none; }
+    .window, .shelf, .books { display: none; }
+    .character { height: 46%; bottom: 30%; }
+    .sign { top: 11%; }
+    .polaroid { width: 128px; } .polaroid .shot { height: 80px; font-size: 20px; }
+    .calendar { width: 170px; }
+    .note { width: 108px; min-height: 100px; font-size: 12.5px; }
+    .bubble { left: 50%; right: auto; bottom: auto; top: 18%; translate: -50% 0; max-width: min(280px, calc(100% - 32px)); border-radius: 14px; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bubble, .gs-character__pose { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hud">
+  <div class="who">Maya Okafor<small>Frontend engineer · Berlin</small></div>
+  <div class="hud-actions">
+    <button class="chip" id="lights" type="button">💡 Lights</button>
+    <button class="chip" id="plain" type="button">Plain view</button>
+  </div>
+</header>
+
+<main class="room" id="room" aria-label="Maya's studio">
+  <div class="wall"></div>
+  <div class="window"><span class="moon"></span></div>
+  <div class="shelf"></div>
+  <div class="books"><i style="height:62px;background:#e76f51"></i><i style="height:54px;background:#2a9d8f"></i><i style="height:68px;background:#e9c46a"></i><i style="height:48px;background:#8ab4f8"></i><i style="height:58px;background:#f4a261"></i></div>
+  <div class="sign">Still shipping</div>
+  <div class="desk"></div>
+  <div class="character" id="character"></div>
+  <div class="dark" aria-hidden="true"></div>
+  <div class="bubble" id="bubble">Hi! Drag anything on my desk.</div>
+
+  <div class="tray">
+  <a class="obj polaroid" data-say="QuietBoard, my favourite: a calm kanban that works offline." data-character="slight-left" style="left:2%;bottom:6%;transform:rotate(-6deg)" href="#">
+    <div class="shot" style="background:#3178c6">Quiet Board</div><b>QuietBoard</b><small>Distraction-free kanban, offline first.</small><span class="star">★ 142</span>
+  </a>
+  <a class="obj polaroid" data-say="tiny-sync: CRDT sync in under 4 KB. Yes, really." data-character="left" style="left:calc(2% + min(176px, 12.5vw));bottom:14%;transform:rotate(4deg)" href="#">
+    <div class="shot" style="background:#dea584;color:#2b1608">tiny-sync</div><b>tiny-sync</b><small>CRDT sync for local-first apps.</small><span class="star">★ 96</span>
+  </a>
+  <a class="obj polaroid" data-say="ShadeKit makes accessible colours the default." data-character="down-left" style="left:calc(2% + 2 * min(176px, 12.5vw));bottom:8%;transform:rotate(-3deg)" href="#">
+    <div class="shot" style="background:#121212">Shade Kit</div><b>ShadeKit</b><small>Color tokens that pass contrast.</small><span class="star">★ 80</span>
+  </a>
+  <div class="obj note" data-say="What I use every day." data-character="down-right" style="right:30%;bottom:6%;transform:rotate(-4deg)">Stack<ul><li>TypeScript</li><li>React</li><li>Rust</li><li>Design systems</li></ul></div>
+  <div class="obj calendar" data-say="1,284 contributions this year. Weekends too, oops." data-character="right" style="right:7%;bottom:15%;transform:rotate(2deg)"><b>GitHub · 2026</b><div class="grid" id="cal"></div><p>1,284 contributions · 42 repos</p></div>
+  <a class="obj phone" data-say="Call me, or just email: maya@okafor.dev" data-character="wave" style="right:20%;bottom:2%;transform:rotate(8deg)" href="mailto:maya@okafor.dev"><div><span>📱</span>Say hi</div></a>
+  <div class="obj mug" data-say="Six years of frontend, three on design systems. Fuelled by this." data-character="slight-right" style="right:38%;bottom:22%;"><span>ABOUT</span></div>
+  </div>
+</main>
+
+<div class="beam" aria-hidden="true"></div>
+<p class="hint" id="hint"><span class="mouse">Move your light around · drag things on the desk · click Maya</span><span class="touch">Swipe your projects · tap one to hear about it · tap Maya</span></p>
+
+<section class="plain-view" aria-label="Plain view">
+  <h1>Maya Okafor</h1>
+  <p>Frontend engineer in Berlin. I build calm, fast interfaces for busy teams, in TypeScript. Six years of frontend, three on design systems.</p>
+  <h2>Projects</h2>
+  <ul>
+    <li><a href="#">QuietBoard</a>: distraction-free kanban, offline first. ★ 142</li>
+    <li><a href="#">tiny-sync</a>: CRDT sync for local-first apps in under 4 KB. ★ 96</li>
+    <li><a href="#">ShadeKit</a>: accessible color tokens. ★ 80</li>
+  </ul>
+  <h2>Stack</h2><p>TypeScript · React · Rust · Design systems</p>
+  <h2>GitHub</h2><p>1,284 contributions this year · 42 public repos · 318 stars</p>
+  <h2>Contact</h2><p><a href="mailto:maya@okafor.dev">maya@okafor.dev</a></p>
+  <p style="margin-top:40px;font-size:12px;opacity:.6">Made with GitSkins</p>
+</section>
+
+<script>window.gitskinsBundle=true;window.gitskinsProfile={"bio":"DevOps Engineer at Hexaware Technologies in Chennai, specializing in Infrastructure as Code, CI/CD automation, and secure Azure deployments.","name":"Kureti Venkat Nishit","streak":{"current":0,"longest":0,"totalDays":0},"company":"Hexaware Technologies","gitskins":{"goal":"get-hired","tone":"premium","content":{"cta":"Get in touch","role":"DevOps Engineer","skills":["Python","HCL","Shell","Mermaid"],"longBio":"Based in Chennai, I work as a DevOps Engineer at Hexaware Technologies. My work centers on building cloud infrastructure, automation, and CI/CD pipelines using Azure, Terraform, ARM Templates, and Shell. I focus on implementing Infrastructure as Code with policy enforcement, security scanning, and reliable deployment workflows.","headline":"Automating cloud infrastructure and CI/CD pipelines with Terraform and Azure.","projects":[{"url":"https://github.com/Kureti-Venkat-Nishit-Pvt/KNIGHT","forks":0,"stars":0,"title":"Enterprise DevSecOps and IaC Reference","summary":"Reference architecture for Terraform, Terragrunt, and DevSecOps featuring security scanning, policy enforcement, GitHub Actions CI/CD, and Azure deployments.","language":"Python","repoName":"KNIGHT"}],"shortBio":"DevOps Engineer at Hexaware Technologies in Chennai, specializing in Infrastructure as Code, CI/CD automation, and secure Azure deployments."}},"location":"Chennai","avatarUrl":"https://avatars.githubusercontent.com/u/210537550?u=0be66c7aca3fbb8b7e0e82b84f650ebae1af0f68&v=4","followers":0,"following":0,"languages":[{"name":"Python","color":"#3572A5","percentage":42},{"name":"HCL","color":"#844FBA","percentage":29},{"name":"Shell","color":"#89e051","percentage":16},{"name":"Mermaid","color":"#ff3670","percentage":13}],"totalRepos":1,"totalStars":0,"websiteUrl":null,"pinnedRepos":[{"name":"KNIGHT","description":"Reference architecture for Terraform, Terragrunt, and DevSecOps featuring security scanning, policy enforcement, GitHub Actions CI/CD, and Azure deployments.","stars":0,"forks":0,"language":"Python","url":"https://github.com/Kureti-Venkat-Nishit-Pvt/KNIGHT"}],"featuredRepos":[{"name":"KNIGHT","description":"Reference architecture for Terraform, Terragrunt, and DevSecOps featuring security scanning, policy enforcement, GitHub Actions CI/CD, and Azure deployments.","stars":0,"forks":0,"language":"Python","url":"https://github.com/Kureti-Venkat-Nishit-Pvt/KNIGHT"}],"twitterUsername":null,"totalContributions":0,"contributionCalendar":{"weeks":[{"contributionDays":[{"date":"2025-12-14","contributionCount":0},{"date":"2025-12-15","contributionCount":0},{"date":"2025-12-16","contributionCount":0},{"date":"2025-12-17","contributionCount":0},{"date":"2025-12-18","contributionCount":0},{"date":"2025-12-19","contributionCount":0},{"date":"2025-12-20","contributionCount":0}]},{"contributionDays":[{"date":"2025-12-21","contributionCount":0},{"date":"2025-12-22","contributionCount":0},{"date":"2025-12-23","contributionCount":0},{"date":"2025-12-24","contributionCount":0},{"date":"2025-12-25","contributionCount":0},{"date":"2025-12-26","contributionCount":0},{"date":"2025-12-27","contributionCount":0}]},{"contributionDays":[{"date":"2025-12-28","contributionCount":0},{"date":"2025-12-29","contributionCount":0},{"date":"2025-12-30","contributionCount":0},{"date":"2025-12-31","contributionCount":0},{"date":"2026-01-01","contributionCount":0},{"date":"2026-01-02","contributionCount":0},{"date":"2026-01-03","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-04","contributionCount":0},{"date":"2026-01-05","contributionCount":0},{"date":"2026-01-06","contributionCount":0},{"date":"2026-01-07","contributionCount":0},{"date":"2026-01-08","contributionCount":0},{"date":"2026-01-09","contributionCount":0},{"date":"2026-01-10","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-11","contributionCount":0},{"date":"2026-01-12","contributionCount":0},{"date":"2026-01-13","contributionCount":0},{"date":"2026-01-14","contributionCount":0},{"date":"2026-01-15","contributionCount":0},{"date":"2026-01-16","contributionCount":0},{"date":"2026-01-17","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-18","contributionCount":0},{"date":"2026-01-19","contributionCount":0},{"date":"2026-01-20","contributionCount":0},{"date":"2026-01-21","contributionCount":0},{"date":"2026-01-22","contributionCount":0},{"date":"2026-01-23","contributionCount":0},{"date":"2026-01-24","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-25","contributionCount":0},{"date":"2026-01-26","contributionCount":0},{"date":"2026-01-27","contributionCount":0},{"date":"2026-01-28","contributionCount":0},{"date":"2026-01-29","contributionCount":0},{"date":"2026-01-30","contributionCount":0},{"date":"2026-01-31","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-01","contributionCount":0},{"date":"2026-02-02","contributionCount":0},{"date":"2026-02-03","contributionCount":0},{"date":"2026-02-04","contributionCount":0},{"date":"2026-02-05","contributionCount":0},{"date":"2026-02-06","contributionCount":0},{"date":"2026-02-07","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-08","contributionCount":0},{"date":"2026-02-09","contributionCount":0},{"date":"2026-02-10","contributionCount":0},{"date":"2026-02-11","contributionCount":0},{"date":"2026-02-12","contributionCount":0},{"date":"2026-02-13","contributionCount":0},{"date":"2026-02-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-15","contributionCount":0},{"date":"2026-02-16","contributionCount":0},{"date":"2026-02-17","contributionCount":0},{"date":"2026-02-18","contributionCount":0},{"date":"2026-02-19","contributionCount":0},{"date":"2026-02-20","contributionCount":0},{"date":"2026-02-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-22","contributionCount":0},{"date":"2026-02-23","contributionCount":0},{"date":"2026-02-24","contributionCount":0},{"date":"2026-02-25","contributionCount":0},{"date":"2026-02-26","contributionCount":0},{"date":"2026-02-27","contributionCount":0},{"date":"2026-02-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-01","contributionCount":0},{"date":"2026-03-02","contributionCount":0},{"date":"2026-03-03","contributionCount":0},{"date":"2026-03-04","contributionCount":0},{"date":"2026-03-05","contributionCount":0},{"date":"2026-03-06","contributionCount":0},{"date":"2026-03-07","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-08","contributionCount":0},{"date":"2026-03-09","contributionCount":0},{"date":"2026-03-10","contributionCount":0},{"date":"2026-03-11","contributionCount":0},{"date":"2026-03-12","contributionCount":0},{"date":"2026-03-13","contributionCount":0},{"date":"2026-03-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-15","contributionCount":0},{"date":"2026-03-16","contributionCount":0},{"date":"2026-03-17","contributionCount":0},{"date":"2026-03-18","contributionCount":0},{"date":"2026-03-19","contributionCount":0},{"date":"2026-03-20","contributionCount":0},{"date":"2026-03-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-22","contributionCount":0},{"date":"2026-03-23","contributionCount":0},{"date":"2026-03-24","contributionCount":0},{"date":"2026-03-25","contributionCount":0},{"date":"2026-03-26","contributionCount":0},{"date":"2026-03-27","contributionCount":0},{"date":"2026-03-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-29","contributionCount":0},{"date":"2026-03-30","contributionCount":0},{"date":"2026-03-31","contributionCount":0},{"date":"2026-04-01","contributionCount":0},{"date":"2026-04-02","contributionCount":0},{"date":"2026-04-03","contributionCount":0},{"date":"2026-04-04","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-05","contributionCount":0},{"date":"2026-04-06","contributionCount":0},{"date":"2026-04-07","contributionCount":0},{"date":"2026-04-08","contributionCount":0},{"date":"2026-04-09","contributionCount":0},{"date":"2026-04-10","contributionCount":0},{"date":"2026-04-11","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-12","contributionCount":0},{"date":"2026-04-13","contributionCount":0},{"date":"2026-04-14","contributionCount":0},{"date":"2026-04-15","contributionCount":0},{"date":"2026-04-16","contributionCount":0},{"date":"2026-04-17","contributionCount":0},{"date":"2026-04-18","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-19","contributionCount":0},{"date":"2026-04-20","contributionCount":0},{"date":"2026-04-21","contributionCount":0},{"date":"2026-04-22","contributionCount":0},{"date":"2026-04-23","contributionCount":0},{"date":"2026-04-24","contributionCount":0},{"date":"2026-04-25","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-26","contributionCount":0},{"date":"2026-04-27","contributionCount":0},{"date":"2026-04-28","contributionCount":0},{"date":"2026-04-29","contributionCount":0},{"date":"2026-04-30","contributionCount":0},{"date":"2026-05-01","contributionCount":0},{"date":"2026-05-02","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-03","contributionCount":0},{"date":"2026-05-04","contributionCount":0},{"date":"2026-05-05","contributionCount":0},{"date":"2026-05-06","contributionCount":0},{"date":"2026-05-07","contributionCount":0},{"date":"2026-05-08","contributionCount":0},{"date":"2026-05-09","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-10","contributionCount":0},{"date":"2026-05-11","contributionCount":0},{"date":"2026-05-12","contributionCount":0},{"date":"2026-05-13","contributionCount":0},{"date":"2026-05-14","contributionCount":0},{"date":"2026-05-15","contributionCount":0},{"date":"2026-05-16","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-17","contributionCount":0},{"date":"2026-05-18","contributionCount":0},{"date":"2026-05-19","contributionCount":0},{"date":"2026-05-20","contributionCount":0},{"date":"2026-05-21","contributionCount":0},{"date":"2026-05-22","contributionCount":0},{"date":"2026-05-23","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-24","contributionCount":0},{"date":"2026-05-25","contributionCount":0},{"date":"2026-05-26","contributionCount":0},{"date":"2026-05-27","contributionCount":0},{"date":"2026-05-28","contributionCount":0},{"date":"2026-05-29","contributionCount":0},{"date":"2026-05-30","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-31","contributionCount":0},{"date":"2026-06-01","contributionCount":0},{"date":"2026-06-02","contributionCount":0},{"date":"2026-06-03","contributionCount":0},{"date":"2026-06-04","contributionCount":0},{"date":"2026-06-05","contributionCount":0},{"date":"2026-06-06","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-07","contributionCount":0},{"date":"2026-06-08","contributionCount":0},{"date":"2026-06-09","contributionCount":0},{"date":"2026-06-10","contributionCount":0},{"date":"2026-06-11","contributionCount":0},{"date":"2026-06-12","contributionCount":0},{"date":"2026-06-13","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-14","contributionCount":0},{"date":"2026-06-15","contributionCount":0},{"date":"2026-06-16","contributionCount":0},{"date":"2026-06-17","contributionCount":0},{"date":"2026-06-18","contributionCount":0},{"date":"2026-06-19","contributionCount":0},{"date":"2026-06-20","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-21","contributionCount":0},{"date":"2026-06-22","contributionCount":0},{"date":"2026-06-23","contributionCount":0},{"date":"2026-06-24","contributionCount":0},{"date":"2026-06-25","contributionCount":0},{"date":"2026-06-26","contributionCount":0},{"date":"2026-06-27","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-28","contributionCount":0},{"date":"2026-06-29","contributionCount":0},{"date":"2026-06-30","contributionCount":0},{"date":"2026-07-01","contributionCount":0},{"date":"2026-07-02","contributionCount":0},{"date":"2026-07-03","contributionCount":0},{"date":"2026-07-04","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-05","contributionCount":0},{"date":"2026-07-06","contributionCount":0},{"date":"2026-07-07","contributionCount":0},{"date":"2026-07-08","contributionCount":0},{"date":"2026-07-09","contributionCount":0},{"date":"2026-07-10","contributionCount":0},{"date":"2026-07-11","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-12","contributionCount":0},{"date":"2026-07-13","contributionCount":0},{"date":"2026-07-14","contributionCount":0},{"date":"2026-07-15","contributionCount":0},{"date":"2026-07-16","contributionCount":0},{"date":"2026-07-17","contributionCount":0},{"date":"2026-07-18","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-19","contributionCount":0},{"date":"2026-07-20","contributionCount":0},{"date":"2026-07-21","contributionCount":0},{"date":"2026-07-22","contributionCount":0},{"date":"2026-07-23","contributionCount":0},{"date":"2026-07-24","contributionCount":0},{"date":"2026-07-25","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-26","contributionCount":0},{"date":"2026-07-27","contributionCount":0},{"date":"2026-07-28","contributionCount":0},{"date":"2026-07-29","contributionCount":0},{"date":"2026-07-30","contributionCount":0},{"date":"2026-07-31","contributionCount":0},{"date":"2026-08-01","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-02","contributionCount":0},{"date":"2026-08-03","contributionCount":0},{"date":"2026-08-04","contributionCount":0},{"date":"2026-08-05","contributionCount":0},{"date":"2026-08-06","contributionCount":0},{"date":"2026-08-07","contributionCount":0},{"date":"2026-08-08","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-09","contributionCount":0},{"date":"2026-08-10","contributionCount":0},{"date":"2026-08-11","contributionCount":0},{"date":"2026-08-12","contributionCount":0},{"date":"2026-08-13","contributionCount":0},{"date":"2026-08-14","contributionCount":0},{"date":"2026-08-15","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-16","contributionCount":0},{"date":"2026-08-17","contributionCount":0},{"date":"2026-08-18","contributionCount":0},{"date":"2026-08-19","contributionCount":0},{"date":"2026-08-20","contributionCount":0},{"date":"2026-08-21","contributionCount":0},{"date":"2026-08-22","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-23","contributionCount":0},{"date":"2026-08-24","contributionCount":0},{"date":"2026-08-25","contributionCount":0},{"date":"2026-08-26","contributionCount":0},{"date":"2026-08-27","contributionCount":0},{"date":"2026-08-28","contributionCount":0},{"date":"2026-08-29","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-30","contributionCount":0},{"date":"2026-08-31","contributionCount":0},{"date":"2026-09-01","contributionCount":0},{"date":"2026-09-02","contributionCount":0},{"date":"2026-09-03","contributionCount":0},{"date":"2026-09-04","contributionCount":0},{"date":"2026-09-05","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-06","contributionCount":0},{"date":"2026-09-07","contributionCount":0},{"date":"2026-09-08","contributionCount":0},{"date":"2026-09-09","contributionCount":0},{"date":"2026-09-10","contributionCount":0},{"date":"2026-09-11","contributionCount":0},{"date":"2026-09-12","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-13","contributionCount":0},{"date":"2026-09-14","contributionCount":0},{"date":"2026-09-15","contributionCount":0},{"date":"2026-09-16","contributionCount":0},{"date":"2026-09-17","contributionCount":0},{"date":"2026-09-18","contributionCount":0},{"date":"2026-09-19","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-20","contributionCount":0},{"date":"2026-09-21","contributionCount":0},{"date":"2026-09-22","contributionCount":0},{"date":"2026-09-23","contributionCount":0},{"date":"2026-09-24","contributionCount":0},{"date":"2026-09-25","contributionCount":0},{"date":"2026-09-26","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-27","contributionCount":0},{"date":"2026-09-28","contributionCount":0},{"date":"2026-09-29","contributionCount":0},{"date":"2026-09-30","contributionCount":0},{"date":"2026-10-01","contributionCount":0},{"date":"2026-10-02","contributionCount":0},{"date":"2026-10-03","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-04","contributionCount":0},{"date":"2026-10-05","contributionCount":0},{"date":"2026-10-06","contributionCount":0},{"date":"2026-10-07","contributionCount":0},{"date":"2026-10-08","contributionCount":0},{"date":"2026-10-09","contributionCount":0},{"date":"2026-10-10","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-11","contributionCount":0},{"date":"2026-10-12","contributionCount":0},{"date":"2026-10-13","contributionCount":0},{"date":"2026-10-14","contributionCount":0},{"date":"2026-10-15","contributionCount":0},{"date":"2026-10-16","contributionCount":0},{"date":"2026-10-17","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-18","contributionCount":0},{"date":"2026-10-19","contributionCount":0},{"date":"2026-10-20","contributionCount":0},{"date":"2026-10-21","contributionCount":0},{"date":"2026-10-22","contributionCount":0},{"date":"2026-10-23","contributionCount":0},{"date":"2026-10-24","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-25","contributionCount":0},{"date":"2026-10-26","contributionCount":0},{"date":"2026-10-27","contributionCount":0},{"date":"2026-10-28","contributionCount":0},{"date":"2026-10-29","contributionCount":0},{"date":"2026-10-30","contributionCount":0},{"date":"2026-10-31","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-01","contributionCount":0},{"date":"2026-11-02","contributionCount":0},{"date":"2026-11-03","contributionCount":0},{"date":"2026-11-04","contributionCount":0},{"date":"2026-11-05","contributionCount":0},{"date":"2026-11-06","contributionCount":0},{"date":"2026-11-07","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-08","contributionCount":0},{"date":"2026-11-09","contributionCount":0},{"date":"2026-11-10","contributionCount":0},{"date":"2026-11-11","contributionCount":0},{"date":"2026-11-12","contributionCount":0},{"date":"2026-11-13","contributionCount":0},{"date":"2026-11-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-15","contributionCount":0},{"date":"2026-11-16","contributionCount":0},{"date":"2026-11-17","contributionCount":0},{"date":"2026-11-18","contributionCount":0},{"date":"2026-11-19","contributionCount":0},{"date":"2026-11-20","contributionCount":0},{"date":"2026-11-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-22","contributionCount":0},{"date":"2026-11-23","contributionCount":0},{"date":"2026-11-24","contributionCount":0},{"date":"2026-11-25","contributionCount":0},{"date":"2026-11-26","contributionCount":0},{"date":"2026-11-27","contributionCount":0},{"date":"2026-11-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-29","contributionCount":0},{"date":"2026-11-30","contributionCount":0},{"date":"2026-12-01","contributionCount":0},{"date":"2026-12-02","contributionCount":0},{"date":"2026-12-03","contributionCount":0},{"date":"2026-12-04","contributionCount":0},{"date":"2026-12-05","contributionCount":0}]},{"contributionDays":[{"date":"2026-12-06","contributionCount":0},{"date":"2026-12-07","contributionCount":0},{"date":"2026-12-08","contributionCount":0},{"date":"2026-12-09","contributionCount":0},{"date":"2026-12-10","contributionCount":0},{"date":"2026-12-11","contributionCount":0},{"date":"2026-12-12","contributionCount":0}]},{"contributionDays":[{"date":"2026-12-13","contributionCount":0},{"date":"2026-12-14","contributionCount":0}]}]},"login":"kureti-venkat-nishit-pvt","username":"kureti-venkat-nishit-pvt"};window.gitskinsCharacterManifest={"poses":{"center":"poses/center.webp","left":"poses/left.webp","right":"poses/right.webp","slight-left":"poses/slight-left.webp","slight-right":"poses/slight-right.webp","up":"poses/up.webp","down":"poses/down.webp","up-left":"poses/up-left.webp","up-right":"poses/up-right.webp","down-left":"poses/down-left.webp","down-right":"poses/down-right.webp","blink":"poses/blink.webp","wave":"poses/wave.webp","think":"poses/think.webp"},"preview":false};</script>
+<script src="character-player.js"></script>
+<script type="module">
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.body.classList.add('plain');
+  const { poses, profile, look } = await GitSkinsCharacter.load();
+  // The owner's own role and skills from gitskins.json "content" (inline copy as the offline fallback).
+  const content = (location.protocol.startsWith('http')
+    ? await fetch('gitskins.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => j?.content).catch(() => null)
+    : null) || window.gitskinsProfile?.gitskins?.content || {};
+  const skills = Array.isArray(content.skills) ? content.skills.filter((s) => typeof s === 'string' && s.trim()) : [];
+  // The owner's GitHub organizations. GitSkins "content" has no field for these, so they live here.
+  const orgs = [
+    { login: 'LATVERIA-N', about: 'LATVERIA: Laboratory AI-powered Technologies Virtual Experiences Responsive Interfaces Applications' },
+    { login: 'PROMETHEUS-N', about: '' },
+    { login: 'W0L0WITZ', about: '' },
+  ];
+  if (profile) fill(profile);
+  applyLook(look);
+  function applyLook(l) {
+    const root = document.documentElement.style;
+    const sign = document.querySelector('.sign');
+    if (l.sign) sign.textContent = l.sign;
+    if (l.accent) {
+      root.setProperty('--accent', l.accent);
+      sign.style.color = l.accent;
+      sign.style.textShadow = `0 0 8px ${l.accent}, 0 0 28px ${l.accent}99`;
+    }
+    const desks = { white: ['#e9e4da', '#cfc8bb', '#bdb5a6'], black: ['#2b2b30', '#18181b', '#111114'] };
+    const d = desks[l.desk];
+    if (d) { root.setProperty('--desk', d[0]); root.setProperty('--desk-edge', d[1]); document.querySelector('.desk').style.background = `linear-gradient(${d[0]}, ${d[2]})`; }
+  }
+  const first = (profile?.name || 'Maya').split(' ')[0];
+  GitSkinsCharacter.mount(document.getElementById('character'), { poses, alt: `${first}, drawn as a 3D character, at a desk`, faceX: 0.47, faceY: 0.2 });
+
+  // Real GitHub data in place of the sample copy.
+  function fill(p) {
+    const { compact, escape } = GitSkinsCharacter;
+    const title = (typeof content.role === 'string' && content.role.trim()) || (p.languages[0] ? `${p.languages[0]} developer` : 'Developer');
+    const stack = skills.length ? skills : p.languages;
+    const role = [title, p.location].filter(Boolean).join(' · ');
+    document.title = `${p.name} · After Hours`;
+    document.querySelector('.who').innerHTML = `${escape(p.name)}<small>${escape(role)}</small>`;
+    document.getElementById('room').setAttribute('aria-label', `${p.name}'s studio`);
+    // Projects can live in an organization: link to the url given in "content", not <login>/<repo>.
+    const projectUrls = new Map((Array.isArray(content.projects) ? content.projects : [])
+      .filter((x) => x && typeof x.repoName === 'string' && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(x.url || ''))
+      .map((x) => [x.repoName, x.url]));
+    p.repos.forEach((r) => { if (projectUrls.has(r.name)) r.url = projectUrls.get(r.name); });
+    const colors = ['#3178c6', '#dea584', '#121212'];
+    const ink = ['#fff', '#2b1608', '#fff'];
+    document.querySelectorAll('.polaroid').forEach((el, i) => {
+      const r = p.repos[i];
+      if (!r) { el.remove(); return; }
+      el.href = r.url; el.target = '_blank'; el.rel = 'noreferrer';
+      const short = r.description.length > 110 ? r.description.slice(0, 107).replace(/\s+\S*$/, '') + '…' : r.description;
+      el.dataset.say = short ? `${r.name}: ${short}` : `${r.name}, one of my favourites.`;
+      el.innerHTML = `<div class="shot" style="background:${colors[i]};color:${ink[i]}">${escape(r.name)}</div><b>${escape(r.name)}</b><small>${escape(r.description || r.language || 'Open source')}</small><span class="star">★ ${compact(r.stars)}</span>`;
+    });
+    if (stack.length) {
+      const note = document.querySelector('.note');
+      note.innerHTML = `Stack<ul>${stack.slice(0, 5).map((l) => `<li>${escape(l)}</li>`).join('')}</ul>`;
+    }
+    const calendarLine = [p.contributions != null ? `${compact(p.contributions)} contributions` : '', `${compact(p.repoCount)} repos`].filter(Boolean).join(' · ');
+    const cal = document.querySelector('.calendar');
+    cal.querySelector('p').textContent = calendarLine;
+    cal.dataset.say = p.contributions != null ? `${compact(p.contributions)} contributions this year.` : `${compact(p.stars)} stars across my repos.`;
+    window.__weeks = p.weeks;
+    document.querySelectorAll('#hint span').forEach((span) => { span.textContent = span.textContent.replace('Maya', p.name.split(' ')[0]); });
+    const phone = document.querySelector('.phone');
+    phone.href = p.email ? `mailto:${p.email}` : p.blog || p.url;
+    if (!p.email) { phone.target = '_blank'; phone.rel = 'noreferrer'; }
+    phone.dataset.say = p.email ? `Just email me: ${p.email}` : 'Say hi on GitHub, I read everything.';
+    document.querySelector('.mug').dataset.say = p.bio || `${compact(p.followers)} people follow my work. Fuelled by this.`;
+    const plain = document.querySelector('.plain-view');
+    plain.innerHTML = `<h1>${escape(p.name)}</h1><p>${escape(p.bio || role)}</p>`
+      + (p.repos.length ? `<h2>Projects</h2><ul>${p.repos.slice(0, 6).map((r) => `<li><a href="${escape(r.url)}">${escape(r.name)}</a>${r.description ? `: ${escape(r.description)}` : ''} ★ ${compact(r.stars)}</li>`).join('')}</ul>` : '')
+      + (orgs.length ? `<h2>Organizations</h2><ul>${orgs.map((o) => `<li><a href="https://github.com/${escape(o.login)}">${escape(o.login)}</a>${o.about ? `: ${escape(o.about)}` : ''}</li>`).join('')}</ul>` : '')
+      + (stack.length ? `<h2>Stack</h2><p>${stack.map(escape).join(' · ')}</p>` : '')
+      + `<h2>GitHub</h2><p>${escape(calendarLine)} · ${compact(p.stars)} stars · ${compact(p.followers)} followers</p>`
+      + `<h2>Contact</h2><p><a href="${escape(phone.href)}">${escape(p.email || p.blog || p.url)}</a></p>`
+      + '<p style="margin-top:40px;font-size:12px;opacity:.6">Made with GitSkins</p>';
+  }
+
+  // The light follows the pointer (or the last touch).
+  const root = document.documentElement;
+  const moveLight = (x, y) => { root.style.setProperty('--lx', x + 'px'); root.style.setProperty('--ly', y + 'px'); };
+  addEventListener('pointermove', (e) => moveLight(e.clientX, e.clientY), { passive: true });
+  moveLight(innerWidth * 0.5, innerHeight * 0.32);
+  // Touch screens have no cursor: the light goes where you tap, and otherwise
+  // drifts slowly around the character so the room never sits in the dark.
+  if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let lastTouch = 0;
+    addEventListener('pointerdown', (e) => { lastTouch = performance.now(); moveLight(e.clientX, e.clientY); }, { passive: true });
+    const drift = (t) => {
+      if (t - lastTouch > 2500) moveLight(innerWidth * (0.5 + Math.cos(t / 2600) * 0.28), innerHeight * (0.42 + Math.sin(t / 1900) * 0.14));
+      requestAnimationFrame(drift);
+    };
+    requestAnimationFrame(drift);
+  }
+
+  // Speech bubble.
+  const bubble = document.getElementById('bubble');
+  let bubbleTimer = 0;
+  const say = (text, ms = 2600) => { bubble.textContent = text; bubble.classList.add('on'); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bubble.classList.remove('on'), ms); };
+  setTimeout(() => say('Hi! Drag anything on my desk.', 3200), 600);
+
+  // Shelf: the first books are the owner's GitHub organizations.
+  const books = document.querySelectorAll('.books i');
+  orgs.forEach((o, i) => {
+    if (!books[i]) return;
+    const a = document.createElement('a');
+    a.href = `https://github.com/${o.login}`; a.target = '_blank'; a.rel = 'noreferrer';
+    a.setAttribute('aria-label', `${o.login} organization on GitHub`);
+    a.style.cssText = books[i].style.cssText;
+    a.dataset.say = o.about ? `${o.about}. One of my GitHub organizations.` : `${o.login}, one of my GitHub organizations.`;
+    a.addEventListener('pointerenter', () => say(a.dataset.say));
+    a.addEventListener('focus', () => say(a.dataset.say));
+    books[i].replaceWith(a);
+  });
+  document.getElementById('character').addEventListener('click', () => say(['Hey you 👋', 'Still shipping, as you can see.', 'Try the plain view if you are in a hurry.'][Math.floor(Math.random() * 3)]));
+
+  // Desk objects: hover to hear about them, drag to move them.
+  document.querySelectorAll('.obj').forEach((el) => {
+    el.addEventListener('pointerenter', () => say(el.dataset.say));
+    let sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
+    el.addEventListener('pointerdown', (e) => {
+      el.setPointerCapture(e.pointerId); el.classList.add('dragging'); moved = false;
+      const r = el.getBoundingClientRect(), room = el.parentElement.getBoundingClientRect();
+      sx = e.clientX; sy = e.clientY; ox = r.left - room.left; oy = room.bottom - r.bottom;
+      el.style.left = ox + 'px'; el.style.right = 'auto'; el.style.bottom = oy + 'px';
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!el.classList.contains('dragging')) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      el.style.left = (ox + dx) + 'px'; el.style.bottom = (oy - dy) + 'px';
+    });
+    const end = () => el.classList.remove('dragging');
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('click', (e) => { if (moved) e.preventDefault(); });
+  });
+
+  // Contribution calendar from (sample) data.
+  const cal = document.getElementById('cal');
+  const levels = (window.__weeks || []).slice(-18).flatMap((w) => w.slice(1, 6));
+  for (let i = 0; i < 18 * 5; i++) { const c = document.createElement('i'); const lv = levels.length ? Math.min(3, levels[i] ?? 0) : (Math.random() > .82 ? 3 : Math.random() > .6 ? 2 : Math.random() > .38 ? 1 : 0); if (lv) c.className = 'l' + lv; cal.appendChild(c); }
+
+  document.getElementById('lights').addEventListener('click', () => document.body.classList.toggle('lights-on'));
+  document.getElementById('plain').addEventListener('click', (e) => { const on = document.body.classList.toggle('plain'); e.currentTarget.textContent = on ? 'Studio view' : 'Plain view'; });
+</script>
+</body>
+</html>
